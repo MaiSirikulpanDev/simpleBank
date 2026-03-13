@@ -1,8 +1,8 @@
 package main
 
 import (
-	"learn-go/pkg/database"
 	"log"
+	"simplebank/pkg/database"
 )
 
 func main() {
