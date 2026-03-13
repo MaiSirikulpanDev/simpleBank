@@ -6,15 +6,15 @@ import (
 	"gorm.io/gorm"
 )
 
-type Store struct {
+type Stock struct {
 	db *gorm.DB
 }
 
-func NewStore(db *gorm.DB) *Store {
-	return &Store{db: db}
+func NewStock(db *gorm.DB) *Stock {
+	return &Stock{db: db}
 }
 
-func (s *Store) TransferTx(fromID, toID, amount int64) error {
+func (s *Stock) TransferTx(fromID, toID, amount int64) error {
 	return s.db.Transaction(func(tx *gorm.DB) error {
 		s.db.Create(
 			&domain.Transfer{
