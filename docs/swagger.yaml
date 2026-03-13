@@ -1,0 +1,178 @@
+basePath: /
+definitions:
+  internal_delivery_http.CreateAccountRequest:
+    properties:
+      balance:
+        type: integer
+      currency:
+        type: string
+      owner:
+        type: string
+    required:
+    - balance
+    - currency
+    - owner
+    type: object
+  internal_delivery_http.UpdateAccountRequest:
+    properties:
+      balance:
+        type: integer
+      currency:
+        type: string
+      owner:
+        type: string
+    required:
+    - balance
+    - currency
+    - owner
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: This is a sample server for SimpleBank.
+  title: SimpleBank API
+  version: "1.0"
+paths:
+  /accounts:
+    get:
+      description: Get a list of all accounts
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: status, data
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Get all accounts
+      tags:
+      - accounts
+    post:
+      consumes:
+      - application/json
+      description: Create a new account
+      parameters:
+      - description: Account details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_delivery_http.CreateAccountRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: status
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: error
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Create an account
+      tags:
+      - accounts
+  /accounts/{id}:
+    delete:
+      description: Delete an account by ID
+      parameters:
+      - description: Account ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: status
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: error
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Delete an account
+      tags:
+      - accounts
+    get:
+      description: Get account details by ID
+      parameters:
+      - description: Account ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: status, data
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: error
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Get an account
+      tags:
+      - accounts
+    put:
+      consumes:
+      - application/json
+      description: Update account balance and currency
+      parameters:
+      - description: Account ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Account details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_delivery_http.UpdateAccountRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: status
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: error
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: error
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Update an account
+      tags:
+      - accounts
+swagger: "2.0"
