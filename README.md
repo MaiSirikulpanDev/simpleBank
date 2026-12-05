@@ -1,33 +1,35 @@
 # SimpleBank
 
-REST API ธนาคารอย่างง่าย เขียนด้วย Go (Gin + GORM + PostgreSQL) จัดการบัญชีและโอนเงินระหว่างบัญชี
+[English](README.md) | [ไทย](README.th.md)
+
+A simple banking REST API written in Go (Gin + GORM + PostgreSQL). Manage accounts and transfer money between them.
 
 ## Features
 
-- CRUD บัญชี (accounts)
-- โอนเงินระหว่างบัญชีแบบ transaction (`TransferTx`)
-- Swagger UI สำหรับดู/ทดลอง API
+- Account CRUD
+- Transactional transfers between accounts (`TransferTx`)
+- Swagger UI to browse and try the API
 
 ## Tech Stack
 
 Go 1.25 · [Gin](https://github.com/gin-gonic/gin) · [GORM](https://gorm.io) · PostgreSQL · [swaggo](https://github.com/swaggo/swag)
 
-## โครงสร้างโปรเจกต์
+## Project Structure
 
 ```
 cmd/api/                 entrypoint + routing
 internal/delivery/http/  HTTP handlers + request structs
 internal/usecase/        business logic
-internal/repository/     เข้าถึงฐานข้อมูล
+internal/repository/     database access
 internal/domain/         models (Account, Entry, Transfer)
-pkg/database/            เชื่อมต่อ PostgreSQL
-docs/                    swagger ที่ generate แล้ว
+pkg/database/            PostgreSQL connection
+docs/                    generated swagger
 ```
 
-## เริ่มต้นใช้งาน
+## Getting Started
 
-1. ติดตั้ง Go 1.25+ และมี PostgreSQL รันอยู่
-2. สร้างไฟล์ `.env` ที่ root:
+1. Install Go 1.25+ and have a PostgreSQL instance running.
+2. Create a `.env` file in the project root:
 
    ```env
    DB_HOST=localhost
@@ -37,26 +39,26 @@ docs/                    swagger ที่ generate แล้ว
    DB_PORT=5432
    ```
 
-3. รันเซิร์ฟเวอร์:
+3. Run the server:
 
    ```bash
    go run ./cmd/api
    ```
 
-เซิร์ฟเวอร์เปิดที่ `http://localhost:8080` — Swagger UI ที่ `http://localhost:8080/swagger/index.html`
+The server listens on `http://localhost:8080`. Swagger UI: `http://localhost:8080/swagger/index.html`
 
 ## API
 
-| Method | Path            | คำอธิบาย              |
-|--------|-----------------|------------------------|
-| POST   | `/accounts`     | สร้างบัญชี             |
-| GET    | `/accounts`     | ดูบัญชีทั้งหมด         |
-| GET    | `/accounts/:id` | ดูบัญชีตาม ID          |
-| PUT    | `/accounts/:id` | แก้ไขบัญชี             |
-| DELETE | `/accounts/:id` | ลบบัญชี                |
-| POST   | `/transfers`    | โอนเงินระหว่างบัญชี    |
+| Method | Path            | Description               |
+|--------|-----------------|---------------------------|
+| POST   | `/accounts`     | Create an account         |
+| GET    | `/accounts`     | List all accounts         |
+| GET    | `/accounts/:id` | Get an account by ID      |
+| PUT    | `/accounts/:id` | Update an account         |
+| DELETE | `/accounts/:id` | Delete an account         |
+| POST   | `/transfers`    | Transfer between accounts |
 
-ตัวอย่าง:
+Examples:
 
 ```bash
 curl -X POST localhost:8080/accounts \
